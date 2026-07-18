@@ -15,5 +15,5 @@ func main() {
 	} else {
 		fmt.Println("Server answer is incorrect")
 	}
-	// Создал ветку develop чтобы сделать PR
 }
+// Добавил комментарий, чтобы файл было виднео в file changes
