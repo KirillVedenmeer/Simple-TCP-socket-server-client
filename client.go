@@ -4,12 +4,21 @@ import (
 	"net"
 	"io"
 	"fmt"
+	"os"
 )
 
 func main() {
-	conn,_ := net.Dial("tcp", "localhost:8080")
+	conn, err := net.Dial("tcp", "localhost:8080")
+	if err != nil {
+		fmt.Println("Connection to server ERROR", err)
+		os.Exit(1)
+	}
 	defer conn.Close()
-	response,_ := io.ReadAll(conn)
+
+	response,err := io.ReadAll(conn)
+	if err != nil {
+		fmt.Println("Resonse read ERROR", err)
+	}
 	if string(response) == "OK\n" {
 		fmt.Println("Server answer is correct")
 	} else {
