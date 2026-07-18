@@ -18,6 +18,7 @@ func main() {
 	response,err := io.ReadAll(conn)
 	if err != nil {
 		fmt.Println("Resonse read ERROR", err)
+		os.Exit(1)
 	}
 	if string(response) == "OK\n" {
 		fmt.Println("Server answer is correct")
